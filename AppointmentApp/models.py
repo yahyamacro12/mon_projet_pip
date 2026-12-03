@@ -26,11 +26,16 @@ class Appointment(models.Model):
     patient = models.ForeignKey('AccountApp.Patient', on_delete=models.CASCADE, related_name='appointments')
 
     class Meta:
+        verbose_name = "Rendez-vous"
+        verbose_name_plural = "Rendez-vous"
         ordering = ['appointment_date']
         constraints = [
             models.UniqueConstraint(fields=['doctor', 'appointment_date'],
                                     name='unique_doctor_appointment_date')
         ]
+
+    def __str__(self):
+        return f"{self.patient} avec {self.doctor} le {self.appointment_date:%d/%m/%Y %H:%M}"
 
     def clean(self):
         super().clean()

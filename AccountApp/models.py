@@ -18,6 +18,10 @@ class User(AbstractUser):
 class Specialty(models.Model):
     name = models.CharField(max_length=100, unique=True)
 
+    class Meta:
+        verbose_name = "Spécialité"
+        verbose_name_plural = "Spécialités"
+
     def __str__(self):
         return self.name
 
@@ -34,6 +38,10 @@ class Doctor(User):
     )
     specialties = models.ManyToManyField(Specialty, related_name='doctors', blank=True)
 
+    class Meta:
+        verbose_name = "Médecin"
+        verbose_name_plural = "Médecins"
+
     def __str__(self):
         return f"Dr {self.first_name} {self.last_name}"
 
@@ -49,6 +57,10 @@ class Patient(User):
         unique=True,
         validators=[RegexValidator(r'^\d{8}$', "Le CIN doit contenir exactement 8 chiffres.")]
     )
+
+    class Meta:
+        verbose_name = "Patient"
+        verbose_name_plural = "Patients"
 
     def __str__(self):
         return f"{self.first_name} {self.last_name}"
