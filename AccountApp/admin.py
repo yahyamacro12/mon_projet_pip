@@ -3,8 +3,9 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.password_validation import validate_password
 from django.db.models import Count
-
+from AppointmentApp.admin import AppointmentInline
 from .models import User, Doctor, Patient, Specialty
+
 
 
 # ---------- User ----------
@@ -90,7 +91,7 @@ class DoctorAdmin(admin.ModelAdmin):
 @admin.register(Patient)
 class PatientAdmin(admin.ModelAdmin):
     form = AccountForm
-
+    inlines = [AppointmentInline]
     list_display = ('username', 'last_name', 'first_name', 'national_id', 'phone', 'birth_date')
     search_fields = ('username', 'last_name', 'first_name', 'national_id', 'phone')
     ordering = ('last_name', 'first_name')

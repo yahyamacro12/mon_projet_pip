@@ -3,6 +3,19 @@ from django.contrib import admin
 from .models import Appointment
 
 
+# ---------- Inline : historique des RDV dans la fiche patient ----------
+class AppointmentInline(admin.StackedInline):
+    model = Appointment
+    extra = 0                         # pas de formulaires vides par défaut
+    ordering = ('-appointment_date',) # du plus récent au plus ancien
+    show_change_link = True           # lien vers la fiche complète du RDV
+    autocomplete_fields = ('doctor',)
+    readonly_fields = ('created_at', 'updated_at')
+    fields = ('doctor', 'appointment_date', 'duration_minutes', 'status',
+              'reason', 'prescription', 'created_at', 'updated_at')
+
+
+# ---------- Admin des rendez-vous ----------
 @admin.register(Appointment)
 class AppointmentAdmin(admin.ModelAdmin):
     list_display = ('appointment_date', 'doctor', 'patient', 'status', 'duration_minutes')
