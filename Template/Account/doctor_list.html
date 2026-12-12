@@ -7,6 +7,11 @@
 <body>
     <h1>Liste des médecins</h1>
 
+    <td>
+    <a href="{% url 'detailDoctor' doctor.pk %}">Détails</a> |
+    <a href="{% url 'updateDoctor' doctor.pk %}">Modifier</a>
+</td>
+
     <table border="1" cellpadding="8">
         <thead>
             <tr>
@@ -14,6 +19,7 @@
                 <th>Téléphone</th>
                 <th>N° d'ordre</th>
                 <th>Spécialités</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -29,10 +35,11 @@
                         —
                     {% endfor %}
                 </td>
+                <td><a href="{% url 'updateDoctor' doctor.pk %}">Modifier</a></td>
             </tr>
             {% empty %}
             <tr>
-                <td colspan="4">Aucun médecin enregistré.</td>
+                <td colspan="5">Aucun médecin enregistré.</td>
             </tr>
             {% endfor %}
         </tbody>

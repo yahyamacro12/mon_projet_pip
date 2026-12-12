@@ -1,0 +1,37 @@
+<h1>{{ doctor }}</h1>
+
+<p><strong>Téléphone :</strong> {{ doctor.phone }}</p>
+<p><strong>Email :</strong> {{ doctor.email|default:"—" }}</p>
+<p><strong>N° d'ordre :</strong> {{ doctor.license_number }}</p>
+<p><strong>Spécialités :</strong>
+    {% for s in doctor.specialties.all %}
+        {{ s.name }}{% if not forloop.last %}, {% endif %}
+    {% empty %}
+        —
+    {% endfor %}
+</p>
+
+<h2>Rendez-vous</h2>
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Date</th>
+        <th>Patient</th>
+        <th>Motif</th>
+        <th>Statut</th>
+    </tr>
+    {% for app in liste_app %}
+    <tr>
+        <td>{{ app.appointment_date|date:"d/m/Y H:i" }}</td>
+        <td>{{ app.patient }}</td>
+        <td>{{ app.reason }}</td>
+        <td>{{ app.get_status_display }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">Aucun rendez-vous.</td></tr>
+    {% endfor %}
+</table>
+
+<p>
+    <a href="{% url 'updateDoctor' doctor.pk %}">Modifier</a> |
+    <a href="{% url 'doctor_list' %}">Retour à la liste</a>
+</p>

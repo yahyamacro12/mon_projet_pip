@@ -1,0 +1,9 @@
+<h1>{% if object %}Modifier {{ object }}{% else %}Add new Doctor{% endif %}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">save</button>
+</form>
+
+<a href="{% url 'doctor_list' %}">Retour à la liste</a>
